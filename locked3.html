@@ -1,0 +1,23 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>受限页面 · 三级</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="hd"><div class="wrap"><div id="logo">临江论坛<small>BBS.LINJIANG.NET</small></div>
+<div id="nav"><a href="index.html">论坛首页</a><a href="user-tuxingsun.html">我的帖子</a><a href="pm.html">站内信</a><a href="search.html">搜索</a><a href="help.html">帮助</a></div>
+</div></div><div class="wrap">
+<div id="crumb"><a href="index.html">临江论坛</a> &raquo; 受限页面 · 三级</div>
+<table class="tb"><tr><td style="padding:30px 20px;text-align:center;">
+  <div style="font-size:14px;line-height:2;">最后一道门。<br>
+  <span style="color:#888;font-size:12px;">（四位数字。提示：他最后一篇日记里，写着明天要走哪道门。）</span></div>
+  <div style="margin-top:20px;">
+    <input id="pw" maxlength="4" style="width:140px;height:24px;border:1px solid #A9BCCF;font:14px 宋体;text-align:center;">
+    <input type="button" value="进入" onclick="chk()" style="height:24px;border:1px solid #A9BCCF;background:#E9F0F6;font:12px 宋体;padding:0 16px;">
+  </div>
+  <div id="msg" style="color:#8C2F2F;margin-top:14px;">&nbsp;</div>
+</td></tr></table>
+<script>
+function chk(){
+  var v=document.getElementById('pw').value.trim();
+  if(v==='1017'){location.href='final2.html';} else {document.getElementById('msg').textContent='不对。';}
+}
+</script>
+<div id="ft">Powered by <strong>Discuz!</strong> 6.1.0 &copy; 2001-2009</div></div></body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>受限页面 - 临江论坛</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="hd"><div class="wrap"><div id="logo">临江论坛<small>BBS.LINJIANG.NET</small></div>
+<div id="nav"><a href="index.html">论坛首页</a><a href="user-tuxingsun.html">我的帖子</a><a href="pm.html">站内信</a><a href="search.html">搜索</a><a href="help.html">帮助</a></div>
+</div></div>
+<div id="sub"><div class="wrap">今日: <a href="#">37</a> | 昨日: 212 | 最高日: 1204 | 帖子: 284,317 | 会员: 12,830 | 新会员: <a href="#">临江小马</a></div></div>
+<div class="wrap"><div id="crumb"><a href="index.html">临江论坛</a> &raquo; 受限页面</div>
+  <table class="tb">
+    <tr><th>受限页面</th></tr>
+    <tr><td style="padding:30px 20px;">
+      <div style="text-align:center;font-size:14px;line-height:2;color:#333;">
+        该页面需要访问口令。<br>
+        口令为 9 位数字。<br>
+        <span style="color:#888;font-size:12px;">（提示：每个帖子最下面都有一行红色的小字。）</span>
+      </div>
+      <div style="text-align:center;margin-top:22px;">
+        <input id="pw" maxlength="9" style="width:180px;height:24px;border:1px solid #A9BCCF;font:14px 宋体;text-align:center;">
+        <input type="button" value="进入" onclick="chk()" style="height:24px;border:1px solid #A9BCCF;background:#E9F0F6;font:12px 宋体;padding:0 16px;">
+      </div>
+      <div id="msg" style="text-align:center;color:#8C2F2F;margin-top:14px;font-size:13px;">&nbsp;</div>
+    </td></tr>
+  </table>
+  <script>
+  function chk(){
+    var v = document.getElementById('pw').value.replace(/\s/g,'');
+    if (v === '218764311') {
+      location.href = 'secret-5.html';
+    } else {
+      document.getElementById('msg').textContent = '口令错误。剩余尝试次数不限。';
+    }
+  }
+  </script>
+
+<div id="ft"><a href="help.html">帮助</a> - <a href="archiver.html">无图版</a> - <a href="wap.html">手机浏览</a> - <a href="rules.html">版规</a> - <a href="modlog.html">管理日志</a><br>
+Powered by <strong>Discuz!</strong> 6.1.0 &copy; 2001-2009 <a href="#">Comsenz Inc.</a><br>Processed in 0.01118 second(s), 3 queries.</div>
+</div></body></html>

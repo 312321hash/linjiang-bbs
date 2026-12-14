@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>搜索 - 临江论坛</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="hd"><div class="wrap"><div id="logo">临江论坛<small>BBS.LINJIANG.NET</small></div>
+<div id="nav"><a href="index.html">论坛首页</a><a href="user-tuxingsun.html">我的帖子</a><a href="pm.html">站内信</a><a href="search.html">搜索</a><a href="help.html">帮助</a></div>
+</div></div>
+<div id="sub"><div class="wrap">今日: 37 | 昨日: 212 | 最高日: 1204 | 帖子: 284,317 | 会员: 12,830</div></div>
+<div class="wrap">
+  <div id="crumb"><a href="index.html">临江论坛</a> &raquo; 搜索</div>
+  <table class="tb"><tr><td style="padding:14px;">
+    <input id="q" value="" placeholder="输入关键词" style="width:320px;height:24px;border:1px solid #A9BCCF;font:13px 宋体;padding:2px 6px;">
+    <input type="button" value="搜索" onclick="go()" style="height:26px;border:1px solid #A9BCCF;background:#E9F0F6;font:12px 宋体;padding:0 18px;">
+    <span id="stat" style="color:#888;margin-left:10px;"></span>
+  </td></tr></table>
+  <table class="tb" id="res" style="margin-top:10px;"><tr><td style="color:#888;">输入关键词后按搜索。</td></tr></table>
+  <div id="ft"><a href="help.html">帮助</a> - <a href="archiver.html">无图版</a> - <a href="rules.html">版规</a><br>
+  Powered by <strong>Discuz!</strong> 6.1.0 &copy; 2001-2009</div>
+</div>
+<script src="search-data.js"></script>
+<script>
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function norm(s){
+  return String(s).toLowerCase().replace(/[\s\u3000]+/g,'');
+}
+function go(){
+  var raw = document.getElementById('q').value.trim();
+  var box = document.getElementById('res');
+  var stat = document.getElementById('stat');
+  if(!raw){
+    stat.textContent = '';
+    box.innerHTML = '<tr><td style="color:#888;">请输入关键词后点「搜索」。</td></tr>';
+    return;
+  }
+  var q = norm(raw);
+  var hits = [];
+  (window.LJ_INDEX||[]).forEach(function(e){
+    if(norm(e.t + ' ' + e.x).indexOf(q) >= 0) hits.push(e);
+  });
+  stat.textContent = '找到 ' + hits.length + ' 个结果';
+  if(!hits.length){
+    box.innerHTML = '<tr><td style="color:#888;">没有找到相关内容。</td></tr>';
+    return;
+  }
+  var html = '<tr><th width="40">#</th><th>页面</th><th width="90">类型</th></tr>';
+  hits.slice(0,30).forEach(function(e,i){
+    var type = /thread|t-/.test(e.u) ? '主题' : (/forum/.test(e.u) ? '版块' : '页面');
+    html += '<tr class="row'+(i%2+1)+' trow"><td class="num">'+(i+1)+'</td>'+
+      '<td class="title"><a href="'+e.u+'">'+esc(e.t)+'</a>'+
+      '<div class="by">'+esc(e.x.slice(0,80))+'…</div></td>'+
+      '<td class="num">'+type+'</td></tr>';
+  });
+  box.innerHTML = html;
+}
+(function(){
+  var inp = document.getElementById('q');
+  var p = new URLSearchParams(location.search);
+  var q = p.get('q') || p.get('srchtxt');
+  if(q && q !== '搜索帖子'){ inp.value = q; go(); }
+  else { document.getElementById('res').innerHTML = '<tr><td style="color:#888;">请输入关键词后点「搜索」。</td></tr>'; }
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); go(); } });
+})();
+</script>
+</body></html>

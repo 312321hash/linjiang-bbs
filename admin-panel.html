@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>后台 · 主题管理</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="hd"><div class="wrap"><div id="logo">临江论坛<small>BBS.LINJIANG.NET</small></div>
+<div id="nav"><a href="index.html">论坛首页</a><a href="user-tuxingsun.html">我的帖子</a><a href="pm.html">站内信</a><a href="search.html">搜索</a><a href="help.html">帮助</a></div>
+</div></div>
+<div id="sub"><div class="wrap">今日: 37 | 昨日: 212 | 最高日: 1204 | 帖子: 284,317 | 会员: 12,830</div></div>
+<div class="wrap"><div id="crumb"><a href="index.html">临江论坛</a> &raquo; 后台</div>
+  <table class="tb">
+    <tr><th colspan="5">主题管理 &nbsp;<span style="font-weight:normal;color:#888;">当前用户：<a href="wangjian.html">admin</a> &nbsp;|&nbsp; 版本 6.1.0</span></th></tr>
+    <tr><th width="60" class="num">TID</th><th>主题</th><th width="120">版块</th><th width="150">发表时间</th><th width="90">操作</th></tr>
+    <tr class="row1"><td class="num">8831</td><td>寻人：我弟弟，14 岁…</td><td>寻人寻物</td><td>2009-10-21 21:42</td>
+      <td><a href="javascript:void(0)" onclick="ask(8831,'寻人：我弟弟')">删除</a></td></tr>
+    <tr class="row2"><td class="num">2007</td><td>寻人：赵炎，男，15 岁…</td><td>寻人寻物</td><td>2007-10-18 22:04</td>
+      <td><a href="javascript:void(0)" onclick="ask(2007,'寻人：赵炎')">删除</a></td></tr>
+    <tr class="row1"><td class="num">2005</td><td>寻人：张淼，女，11 岁…</td><td>寻人寻物</td><td>2005-10-18 22:02</td>
+      <td><a href="javascript:void(0)" onclick="ask(2005,'寻人：张淼')">删除</a></td></tr>
+    <tr class="row2"><td class="num">2003</td><td>寻人：李林，男，12 岁…</td><td>寻人寻物</td><td>2003-10-18 21:58</td>
+      <td><a href="javascript:void(0)" onclick="ask(2003,'寻人：李林')">删除</a></td></tr>
+    <tr class="row1"><td class="num">2001</td><td>寻人：王鑫，男，13 岁…</td><td>寻人寻物</td><td>2001-10-18 22:10</td>
+      <td><a href="javascript:void(0)" onclick="ask(2001,'寻人：王鑫')">删除</a></td></tr>
+  </table>
+
+  <div id="log" style="margin-top:10px;"></div>
+
+  <table class="tb" style="margin-top:10px;"><tr><td style="color:#888;">
+    提示：删除后进入回收站，清空后无法恢复。归档操作不可批量执行。
+  </td></tr></table>
+
+  <script>
+  var order = [];
+  function ask(tid, name){
+    if(!confirm('确定删除主题 #' + tid + '？')) return;
+    order.push(tid);
+    document.getElementById('log').innerHTML =
+      '<table class="tb"><tr><td style="color:#8C2F2F;">已删除 #' + tid + '　' + name +
+      '　（累计 ' + order.length + '）</td></tr></table>';
+    if(order.length >= 5){
+      var asc  = order.join(',') === '2001,2003,2005,2007,8831';
+      var desc = order.join(',') === '8831,2007,2005,2003,2001';
+      var target = asc ? 'end-0a.html' : (desc ? 'end-0b.html' : 'end-0c.html');
+      document.getElementById('log').innerHTML +=
+        '<table class="tb" style="margin-top:8px;"><tr><td style="padding:14px;">' +
+        '回收站已满。<a href="' + target + '">清空回收站</a>' +
+        '</td></tr></table>';
+    }
+  }
+</script>
+
+<div id="ft">Powered by <strong>Discuz!</strong> 6.1.0 &copy; 2001-2009</div></div></body></html>
