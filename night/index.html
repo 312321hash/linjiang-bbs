@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>夜班 · 内科病区</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<div id="frame">
+
+  <div id="topbar">
+    <div class="loc">颐明融医院 · 内科病区</div>
+    <div class="tright"><span id="clock">02:00</span></div>
+    <div class="fearbox"><span>害怕</span><div class="fearbar"><i id="fearFill"></i></div><span id="fearNum">12</span></div>
+    <button id="muteBtn" class="mute">声</button>
+  </div>
+
+  <div id="scene">
+    <div id="taskbar">配药 <b id="tbMeds">0 / 4</b> · 输液 <b id="tbWater">正常</b> · 记录 <b id="tbRec">0</b> · 呼叫 <b id="tbAlarm">—</b></div>
+    <!-- 护士站 -->
+    <div id="station" class="scene">
+      <div class="wall">
+        <div class="tube"></div>
+        <div class="door"><i class="dt"></i><b>值班室</b></div>
+        <div class="ivstand"></div>
+        <div class="win"><b></b><b></b><b></b><b></b><b></b></div>
+        <div class="wclock"><span id="wallTime">02:00</span></div>
+        <div class="slogan">静 &nbsp;请勿喧哗</div>
+        <div class="tile"></div>
+        <div class="stripe"></div>
+      </div>
+      <div class="photo" style="background-image:url('bg/station.jpg')"></div>
+      <div class="desk">
+        <div class="dobj rec" data-act="records">
+          <div class="ico"><i></i><i></i><i></i></div><span>护理记录本</span>
+        </div>
+        <div class="dobj ph" data-act="phone">
+          <div class="ico"></div><span>手机</span>
+        </div>
+        <div class="dobj med" data-act="meds">
+          <div class="ico"><i></i><i></i></div><span>治疗盘</span>
+        </div>
+        <div class="lamp"></div>
+        <div class="desklabel">内科 夜班</div>
+      </div>
+    </div>
+
+    <!-- 走廊（背景留用） -->
+    <div id="corridor" class="scene hidden">
+      <div class="ctube"></div>
+      <div class="cwall"></div>
+      <div class="cfloor"></div>
+      <div class="photo" style="background-image:url('bg/corridor.jpg')"></div>
+      <div class="cend">内科一病区</div>
+      <div id="corrDoors"></div>
+    </div>
+
+    <div id="toasts"></div>
+  </div>
+
+  <div id="nav">
+    <button data-act="meds">配 药</button>
+    <button data-act="water">换 水</button>
+    <button data-act="records">写记录</button>
+    <button data-act="phone">手 机</button>
+  </div>
+  <div id="alarm" class="alarm hidden"><span id="alarmText"></span><button id="alarmBtn">去 看</button></div>
+
+  <!-- 开场 -->
+  <div id="ov-intro" class="ov open">
+    <div class="ovbg" style="background-image:url('bg/ward.jpg')"></div>
+    <div class="intro">
+      <div class="idate">2009.12.07 &nbsp; 01:52</div>
+      <div class="ihosp">颐明融医院 · 内科病区</div>
+      <div class="iline">你值夜班。</div>
+      <div class="iline dim">和以前一样。</div>
+      <div class="iline dim2">只是最近，有些东西不太对。</div>
+      <button id="btnStart" class="bigbtn">开始值班</button>
+      <div class="itip">耳机建议 &nbsp;·&nbsp; 竖屏手机游玩</div>
+    </div>
+  </div>
+
+  <!-- 配药 -->
+  <div id="ov-meds" class="ov">
+    <div class="ovbg" style="background-image:url('bg/treatment.jpg')"></div>
+    <div class="ovhead"><span>治疗室 · 配药</span><button class="x" data-close="meds">返回护士站</button></div>
+    <div class="medwrap">
+      <div class="sectitle">医 嘱 单 <span class="dimtip">选一张，按“三查七对”取药</span></div>
+      <div id="orders"></div>
+      <div id="steps" class="steps"></div>
+      <div id="medStage" class="stage"></div>
+      <div id="medMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- 换水 -->
+  <div id="ov-water" class="ov">
+    <div class="ovbg" style="background-image:url('bg/corridor.jpg')"></div>
+    <div class="ovhead"><span>走廊 · 换 水</span><button class="x" data-close="water">返回护士站</button></div>
+    <div class="waterwrap">
+      <div id="waterStage" class="stage"></div>
+      <div id="waterMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- 记录 -->
+  <div id="ov-records" class="ov">
+    <div class="ovbg" style="background-image:url('bg/station.jpg')"></div>
+    <div class="ovhead"><span>护理记录本</span><button class="x" data-close="records">合 上</button></div>
+    <div class="recwrap">
+      <div class="recsheet">
+        <div class="rechead">内科病区 · 夜班护理记录</div>
+        <div id="recGhost" class="recghost hidden">02:40　巡房　无异常　　—— 不是你的笔迹</div>
+        <div class="recline"><span>日期</span><b>2009 年 12 月 7 日</b></div>
+        <div class="recline"><span>夜班护士</span><b>林小满</b></div>
+        <div class="recline"><span>在院人数</span>
+          <select id="recTotal"><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+        <div class="recline"><span>夜间情况</span>
+          <select id="recCond"><option>平稳</option><option>无异常</option><option>特殊处理</option></select></div>
+        <label class="reclin2"><span>交班栏</span>
+          <input id="recNote" type="text" maxlength="40" placeholder="例：输液组 3 床已换"></label>
+        <button id="btnRec" class="bigbtn">签 字</button>
+      </div>
+      <div class="dimtip">写记录的时候，时间会过得快一点。</div>
+    </div>
+  </div>
+
+  <!-- 手机 -->
+  <div id="ov-phone" class="ov">
+    <div class="ovbg" style="background-image:url('bg/corridor.jpg')"></div>
+    <div class="ovhead"><span>诺基亚 · 2009</span><button class="x" data-close="phone">放 下</button></div>
+    <div class="phonewrap">
+      <div class="phbody">
+        <div class="phscreen">
+          <div class="phstatus"><span>中国移动</span><span id="phSig">▂▃▅</span></div>
+          <div id="phClock" class="phclock">02:00</div>
+          <div id="phText" class="phtext">菜单</div>
+        </div>
+        <div class="phkeys"><button data-phone="order">订外卖</button><button data-phone="eat" class="hidden">吃</button><button data-phone="back" data-close="phone">返回</button></div>
+      </div>
+      <div id="phMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- 通用弹窗（事件） -->
+  <div id="ov-pop" class="ov pop">
+    <div class="popcard">
+      <div id="popTitle" class="poptitle"></div>
+      <div id="popText" class="poptext"></div>
+      <div id="popBtns" class="popbtns"></div>
+    </div>
+  </div>
+
+  <!-- 结束 -->
+  <div id="ov-end" class="ov">
+    <div class="ovbg" style="background-image:url('bg/corridor.jpg')"></div>
+    <div class="intro">
+      <div class="idate" id="endDate">05:00</div>
+      <div class="ihosp" id="endTitle">交 班</div>
+      <div id="endText" class="iline"></div>
+      <div id="endStats" class="stats"></div>
+      <button id="btnNight2" class="bigbtn hidden">值 第 二 夜</button>
+      <button class="bigbtn" onclick="location.reload()">从第一夜重来</button>
+    </div>
+  </div>
+
+</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
